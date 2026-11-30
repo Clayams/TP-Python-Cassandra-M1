@@ -23,18 +23,18 @@ SEGMENT_WEIGHTS = [50, 25, 25]
 
 def generate_players(number_of_players, rng, start_date):
     players = []
+    segments = rng.choices(SEGMENTS, weights=SEGMENT_WEIGHTS, k=number_of_players) 
     for i in range(number_of_players):
         region = rng.choices(REGIONS, weights=REGION_WEIGHTS) [0]
-        player = {
+        players.append({
             "player_id": str(uuid.UUID(int=rng.getrandbits(128), version=4)),
-            "pseudo": f"Player{i:03d}",
+            "pseudo": f"Player{i:04d}",
             "country": rng.choice(COUNTRIES[region]),
             "region": region, 
             "platform" : rng.choices(PLATFORMS, weights=PLATFORM_WEIGHTS) [0],
-            "signup_date": start_date - timedelta(days=rng.randint(1, 365)),
-            "segment": rng.choices(SEGMENTS, weights=SEGMENT_WEIGHTS) [0]
-        }
-        players.append(player)
+            "signup_date": (start_date - timedelta(days=rng.randint(1, 365))).isoformat(),
+            "segment": segments[i],
+        })
     return players
 
 def generate_events(players, days, target_events, rng, start_date):
