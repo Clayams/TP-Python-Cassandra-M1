@@ -21,7 +21,7 @@ def parse_args():
 def write_csv(path, rows):
     if not rows:
         return
-    folder = os.path.dirname(path) or "."
+    folder = os.path.dirname(path)
     os.makedirs(folder, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))

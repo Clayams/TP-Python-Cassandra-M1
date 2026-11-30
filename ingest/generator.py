@@ -1,9 +1,41 @@
 import random
-from datetime import date
+import uuid
+from datetime import date, timedelta
+
+# Répartitions : 
+#-------
+REGIONS = ["EU", "NA", "ASIA", "SA", "OCE"]
+REGION_WEIGHTS = [45, 25, 15, 10, 5]
+COUNTRIES = {
+    "EU": ["FR", "DE", "ES", "IT", "GB"],
+    "NA": ["US", "CA", "MX"],
+    "ASIA": ["JP", "KR", "IN", "SG"],
+    "SA": ["BR", "AR", "CL"],
+    "OCE": ["AU", "NZ"]
+}
+#-------
+PLATFORMS = ["PC", "console", "mobile"]
+PLATFORM_WEIGHTS = [40, 40, 20]
+#-------
+SEGMENTS = ["fidèle", "occasionnel", "décrocheur"]
+SEGMENT_WEIGHTS = [50, 25, 25]
+#-------
 
 def generate_players(number_of_players, rng, start_date):
-    # TODO: UUID, pseudo, country, region, platform, signup_date, segment
-    pass
+    players = []
+    for i in range(number_of_players):
+        region = rng.choices(REGIONS, weights=REGION_WEIGHTS) [0]
+        player = {
+            "player_id": str(uuid.UUID(int=rng.getrandbits(128), version=4)),
+            "pseudo": f"Player{i:03d}",
+            "country": rng.choice(COUNTRIES[region]),
+            "region": region, 
+            "platform" : rng.choices(PLATFORMS, weights=PLATFORM_WEIGHTS) [0],
+            "signup_date": start_date - timedelta(days=rng.randint(1, 365)),
+            "segment": rng.choices(SEGMENTS, weights=SEGMENT_WEIGHTS) [0]
+        }
+        players.append(player)
+    return players
 
 def generate_events(players, days, target_events, rng, start_date):
     # TODO: generate coherent login -> 1..N matches -> logout sessions
