@@ -19,8 +19,15 @@ def parse_args():
     return parser.parse_args()
 
 def write_csv(path, rows):
-    # TODO: implement CSV export with DictWriter
-    pass
+    if not rows:
+        return
+    folder = os.path.dirname(path) or "."
+    os.makedirs(folder, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
 
 def main():
     args = parse_args()
