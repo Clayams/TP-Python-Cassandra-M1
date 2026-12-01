@@ -29,6 +29,26 @@ pip install -r requirements.txt
 python -m pytest
 ```
 
+## Organisation du dépôt (projet PlayPulse)
+
+Ce générateur est la **partie 1** du projet PlayPulse (sujet § 3.1). Le dépôt accueille
+toutes les parties du projet :
+
+```
+TP-Python-Cassandra-M1/
+├── ingest/       partie 1 : génération de la télémétrie (+ insertion Cassandra, à venir)
+├── tests/        tests pytest du générateur
+├── data/         CSV générés (ignorés par git)
+├── cql/          partie 2 : schema.cql, queries.cql (à venir)
+├── scripts/      partie 2 : cluster.sh (à venir)
+├── notebooks/    parties 3 et 4 : 01_analyse.ipynb, 02_churn.ipynb (à venir)
+└── README.md, requirements.txt, pytest.ini, .gitignore
+```
+
+Les `.gitkeep` ne servent qu'à faire exister les dossiers vides dans git ; on les supprime
+quand le dossier reçoit ses premiers fichiers. Toutes les commandes se lancent depuis la
+racine du dépôt.
+
 ## Organisation du code
 
 | Fichier | Rôle |
