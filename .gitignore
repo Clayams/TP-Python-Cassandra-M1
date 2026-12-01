@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# CSV générés : on les reproduit avec la commande du README (même graine = mêmes fichiers)
+data/
